@@ -28,7 +28,7 @@ export default function Testimonials() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={viewportOnce}
-                  className="font-serif text-display-md leading-[1.12] text-balance"
+                  className="font-serif text-balance text-[clamp(1.6rem,4.5vw,3.5rem)] leading-[1.12]"
                 >
                   <span className="text-accent font-light italic">“</span>
                   {item.quote}
@@ -50,7 +50,7 @@ export default function Testimonials() {
         </div>
 
         {/* Double-Bezel control cluster */}
-        <div className="mt-14 inline-flex items-center gap-2 bg-ink/[0.04] ring-1 ring-inset ring-ink/[0.06] rounded-full p-1.5"
+        <div className="mt-12 md:mt-14 inline-flex flex-wrap items-center gap-2 bg-ink/[0.04] ring-1 ring-inset ring-ink/[0.06] rounded-full p-1.5"
           style={{ boxShadow: '0 1px 0 rgba(255,255,255,0.6) inset, 0 16px 36px -28px rgba(31,41,55,0.2)' }}
         >
           <CarouselDisc

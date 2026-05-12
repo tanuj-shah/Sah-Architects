@@ -34,7 +34,7 @@ export default function ContactCTA() {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="relative z-10 container-editorial py-section-sm md:py-section text-center"
+        className="relative z-10 container-editorial py-20 md:py-section text-center"
       >
         <motion.div variants={fadeUp} className="flex justify-center mb-8">
           <PillBadge tone="light">Let&apos;s begin a conversation</PillBadge>
@@ -53,7 +53,7 @@ export default function ContactCTA() {
         </motion.p>
         <motion.div
           variants={fadeUp}
-          className="mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
+          className="mt-10 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
         >
           <NestedCTA to="/contact" tone="light" size="lg">
             Book a consultation
@@ -65,7 +65,7 @@ export default function ContactCTA() {
 
         <motion.div
           variants={fadeUp}
-          className="mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 font-mono text-[0.7rem] tracking-[0.32em] uppercase text-cream/55"
+          className="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 font-mono text-[0.7rem] tracking-[0.32em] uppercase text-cream/55"
         >
           <span>hello@saharchitects.com</span>
           <span className="hidden sm:inline h-px w-8 bg-cream/30" />

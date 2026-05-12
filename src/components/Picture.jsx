@@ -34,6 +34,7 @@ const Picture = forwardRef(function Picture(
     className = '',
     pictureClassName = '',
     eager = false,
+    disableWebp = false,
     width,
     height,
     style,
@@ -47,7 +48,7 @@ const Picture = forwardRef(function Picture(
 
   return (
     <picture className={pictureClassName}>
-      <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+      {!disableWebp && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
       <img
         ref={ref}
         src={src}

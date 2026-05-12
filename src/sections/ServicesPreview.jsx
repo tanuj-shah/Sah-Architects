@@ -16,7 +16,7 @@ export default function ServicesPreview() {
   return (
     <section className="bg-bg-primary py-section">
       <div className="container-editorial">
-        <div className="grid grid-cols-12 gap-x-6 gap-y-12 mb-12">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-10 mb-10 md:mb-12">
           <div className="col-span-12 md:col-span-5">
             <SectionLabel index="04" label="Practice" className="mb-7" />
             <motion.h2
@@ -53,18 +53,18 @@ export default function ServicesPreview() {
             <motion.li key={s.num} variants={fadeUp}>
               <Link
                 to="/services"
-                className="group grid grid-cols-12 items-center gap-x-6 py-7 md:py-8 transition-colors duration-500"
+                className="group grid grid-cols-12 items-center gap-x-6 py-6 sm:py-7 md:py-8 transition-colors duration-500"
               >
-                <span className="col-span-2 md:col-span-1 font-mono text-xs tracking-[0.28em] text-text-muted">
+                <span className="col-span-12 sm:col-span-2 md:col-span-1 font-mono text-xs tracking-[0.28em] text-text-muted">
                   {s.num}
                 </span>
-                <span className="col-span-9 md:col-span-6 font-serif text-2xl md:text-4xl text-ink group-hover:text-accent transition-colors duration-500">
+                <span className="col-span-12 sm:col-span-9 md:col-span-6 font-serif text-xl sm:text-2xl md:text-4xl text-ink group-hover:text-accent transition-colors duration-500">
                   {s.title}
                 </span>
                 <span className="hidden md:block col-span-4 text-eyebrow uppercase text-text-muted">
                   {s.tag}
                 </span>
-                <span className="col-span-1 justify-self-end text-text-faint group-hover:text-accent group-hover:translate-x-1 transition-all duration-500 ease-cinema">
+                <span className="col-span-12 sm:col-span-1 justify-self-start sm:justify-self-end mt-2 sm:mt-0 text-text-faint group-hover:text-accent group-hover:translate-x-1 transition-all duration-500 ease-cinema">
                   →
                 </span>
               </Link>

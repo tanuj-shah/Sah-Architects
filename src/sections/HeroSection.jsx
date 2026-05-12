@@ -68,7 +68,7 @@ export default function HeroSection() {
       </motion.div>
 
       {/* Main content */}
-      <div className="relative z-10 flex min-h-[100dvh] flex-col justify-end px-6 pb-20 md:px-12 md:pb-24">
+      <div className="relative z-10 flex min-h-[100dvh] flex-col justify-end px-4 pb-16 sm:px-6 sm:pb-18 md:px-12 md:pb-24">
         <div className="max-w-[1400px] mx-auto w-full">
           <motion.div
             initial="hidden"
@@ -77,7 +77,7 @@ export default function HeroSection() {
               hidden: {},
               visible: { transition: { staggerChildren: 0.14, delayChildren: 0.45 } },
             }}
-            className="grid grid-cols-12 gap-x-6"
+            className="grid grid-cols-12 gap-x-6 gap-y-8 md:gap-y-0"
           >
             {/* Eyebrow row: pill badge + collection index */}
             <motion.div
@@ -90,7 +90,7 @@ export default function HeroSection() {
                   transition: { duration: 1, ease: easeCinema },
                 },
               }}
-              className="col-span-12 mb-7 flex flex-wrap items-center gap-3 sm:gap-4"
+              className="col-span-12 md:col-span-6 mb-6 flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <PillBadge tone="light">Architectural Studio · Est. 2012</PillBadge>
               <span className="hidden sm:inline-flex items-center gap-3 text-[0.62rem] tracking-[0.32em] uppercase text-cream/55">
@@ -100,28 +100,31 @@ export default function HeroSection() {
               </span>
             </motion.div>
 
-            {/* Headline: per-line mask reveal, with a blur-clearing resolve.
-                Last line carries the italic emphasis. */}
-            <h1 className="col-span-12 md:col-span-10 font-serif text-cream">
-              {TITLE_LINES.map((line, i) => (
-                <span
-                  key={i}
-                  className="block overflow-hidden text-[clamp(2.25rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.015em]"
-                >
+            {/* Headline: clean editorial set with staggered fade-up reveal.
+                No mask clipping (no overflow-hidden), so Playfair descenders
+                ('y', 'p', 'g', italic tails) sit naturally inside their line.
+                Single shared leading governs the whole h1 for predictable
+                rhythm; the last line gets a hair of extra top space to
+                signal the italic shift in cadence. */}
+            <h1 className="col-span-12 md:col-span-7 font-serif text-cream text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.08] tracking-[-0.012em] mb-6 md:mb-8 max-w-3xl">
+              {TITLE_LINES.map((line, i) => {
+                const isLast = i === TITLE_LINES.length - 1
+                return (
                   <motion.span
-                    className="block"
-                    initial={{ y: '110%', filter: 'blur(8px)' }}
-                    animate={{ y: '0%', filter: 'blur(0px)' }}
-                    transition={{ duration: 1, ease: easeCinema, delay: 0.55 + i * 0.1 }}
+                    key={i}
+                    className={`block ${isLast ? 'italic font-light text-cream/90 mt-1.5' : ''}`}
+                    initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={{
+                      duration: 0.95,
+                      ease: easeCinema,
+                      delay: 0.55 + i * 0.1,
+                    }}
                   >
-                    {i === TITLE_LINES.length - 1 ? (
-                      <span className="italic font-light text-cream/90">{line}</span>
-                    ) : (
-                      line
-                    )}
+                    {line}
                   </motion.span>
-                </span>
-              ))}
+                )
+              })}
             </h1>
 
             {/* Supporting paragraph */}
@@ -135,7 +138,7 @@ export default function HeroSection() {
                   transition: { duration: 1, ease: easeCinema },
                 },
               }}
-              className="col-span-12 md:col-span-5 md:col-start-7 lg:col-start-8 mt-10 md:mt-12 text-base md:text-lg text-cream/85 leading-relaxed max-w-md"
+              className="col-span-12 md:col-span-5 md:col-start-8 mt-4 md:mt-0 text-base md:text-lg text-cream/85 leading-relaxed max-w-md"
             >
               SAH Architects is a Scandinavian studio building quietly considered architecture across residential, civic and cultural commissions.
             </motion.p>
@@ -150,7 +153,7 @@ export default function HeroSection() {
                   transition: { duration: 0.9, ease: easeCinema },
                 },
               }}
-              className="col-span-12 mt-10 md:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4"
+              className="col-span-12 mt-8 md:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4"
             >
               <NestedCTA to="/projects" tone="light" size="lg">
                 View selected works

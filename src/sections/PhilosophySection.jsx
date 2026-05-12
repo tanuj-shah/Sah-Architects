@@ -28,7 +28,7 @@ export default function PhilosophySection() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/60" />
       </div>
 
-      <div className="relative z-10 container-editorial py-section-sm md:py-section">
+      <div className="relative z-10 container-editorial py-16 sm:py-20 md:py-section">
         <SectionLabel index="05" label="Philosophy" className="mb-12" light />
 
         <div className="grid grid-cols-12 gap-x-6">
@@ -37,7 +37,7 @@ export default function PhilosophySection() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="col-span-12 lg:col-span-10 font-serif text-balance text-[clamp(2rem,5vw,4.25rem)] leading-[1.08]"
+            className="col-span-12 lg:col-span-10 font-serif text-balance text-[clamp(1.8rem,5vw,4.25rem)] leading-[1.08]"
           >
             “We do not draw <span className="italic font-light">buildings</span>. We draw the long, quiet days that will be lived inside them, and let the architecture follow from there.”
           </motion.blockquote>

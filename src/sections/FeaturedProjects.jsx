@@ -12,7 +12,7 @@ export default function FeaturedProjects() {
   return (
     <section className="bg-bg-primary py-section">
       <div className="container-editorial">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-14 md:mb-20">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12 md:mb-20">
           <div>
             <SectionLabel index="02" label="Selected Works" className="mb-6" />
             <motion.h2
@@ -50,20 +50,20 @@ export default function FeaturedProjects() {
         >
           <FeatureCard
             project={featured[0]}
-            className="col-span-12 lg:col-span-8"
+            className="col-span-12 md:col-span-7 lg:col-span-8"
             aspect="16/10"
             radius="2.5rem"
             big
           />
           <FeatureCard
             project={featured[1]}
-            className="col-span-12 lg:col-span-4 lg:mt-24"
+            className="col-span-12 md:col-span-5 lg:col-span-4 lg:mt-24"
             aspect="3/4"
             radius="2rem"
           />
           <FeatureCard
             project={featured[2]}
-            className="col-span-12 lg:col-span-7 lg:col-start-3"
+            className="col-span-12 md:col-span-8 md:col-start-3 lg:col-span-7 lg:col-start-3"
             aspect="4/3"
             radius="2.25rem"
           />
