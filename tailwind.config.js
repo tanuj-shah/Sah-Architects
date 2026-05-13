@@ -4,28 +4,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        'bg-primary': '#F8F6F2',
-        'bg-secondary': '#EFEAE3',
-        'bg-tertiary': '#E7E1D7',
+        // Editorial warm cream system (replaces the old cool grey-creams)
+        'bg-primary': '#FDFBF7',
+        'bg-secondary': '#F6F3ED',
+        'bg-tertiary': '#EAE3D5',
         // Tinted off-white system (never pure #fff)
-        'cream': '#FBF9F4',
-        'cream-soft': 'rgba(251, 249, 244, 0.85)',
-        // Tinted dark system (never pure #000)
-        'ink': '#1F2937',
-        'ink-soft': '#3F4753',
-        'ink-deep': '#141A22',
-        'ink-shadow': 'rgba(20, 26, 34, 0.65)',
-        'text-primary': '#1F2937',
-        'text-muted': '#6B7280',
-        'text-faint': '#9CA3AF',
+        'cream': '#FDFBF7',
+        'cream-soft': 'rgba(253, 251, 247, 0.85)',
+        // Warm ink — editorial dark, never pure #000 or cool slate
+        'ink': '#2B2113',
+        'ink-soft': '#46382A',
+        'ink-deep': '#1A130A',
+        'ink-shadow': 'rgba(26, 19, 10, 0.65)',
+        'text-primary': '#2B2113',
+        'text-muted': '#7B6B53',
+        'text-faint': '#A89C87',
+        'text-whisper': '#CBBDA5',
+        // Brand accent — soft tobacco / champagne
         'accent': '#C2A27C',
         'accent-deep': '#A0825D',
-        'line': '#D6D3D1',
-        'line-soft': '#E5E1DA',
+        'accent-soft': '#D8C3A2',
+        // Hairlines + dividers — warm taupe
+        'line': '#E6E1D6',
+        'line-soft': '#EDE7DC',
         'focus': '#8A6F47',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        // Display = Fraunces variable serif (editorial, optical sizing)
+        // Falls back to Playfair Display for graceful degradation.
+        display: ['"Fraunces"', '"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Playfair Display"', '"Fraunces"', 'Georgia', 'serif'],
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
@@ -34,6 +42,7 @@ export default {
         'display-lg': ['clamp(2.5rem, 6vw, 5.25rem)', { lineHeight: '1.02', letterSpacing: '-0.015em' }],
         'display-md': ['clamp(2rem, 4.5vw, 3.5rem)', { lineHeight: '1.08', letterSpacing: '-0.01em' }],
         'eyebrow': ['0.7rem', { lineHeight: '1', letterSpacing: '0.32em' }],
+        'eyebrow-sm': ['0.62rem', { lineHeight: '1', letterSpacing: '0.32em' }],
       },
       screens: {
         xs: '420px',
@@ -47,15 +56,30 @@ export default {
       spacing: {
         'section': 'clamp(5rem, 10vw, 9rem)',
         'section-sm': 'clamp(3.5rem, 7vw, 6rem)',
+        'section-lg': 'clamp(7rem, 12vw, 12rem)',
+      },
+      borderRadius: {
+        'bezel-lg': '2.25rem',
+        'bezel-md': '1.75rem',
+        'bezel-sm': '1.25rem',
+      },
+      boxShadow: {
+        'bezel': '0 1px 0 rgba(255,255,255,0.65) inset, 0 30px 60px -32px rgba(43,33,19,0.20)',
+        'bezel-hover': '0 1px 0 rgba(255,255,255,0.7) inset, 0 50px 90px -40px rgba(43,33,19,0.28)',
+        'bezel-inset': 'inset 0 1px 1px rgba(255,255,255,0.55), inset 0 0 0 1px rgba(43,33,19,0.05)',
+        'float': '0 30px 60px -28px rgba(43,33,19,0.22)',
+        'float-soft': '0 16px 36px -28px rgba(43,33,19,0.2)',
       },
       transitionTimingFunction: {
         'smooth': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         'expo': 'cubic-bezier(0.19, 1, 0.22, 1)',
         'cinema': 'cubic-bezier(0.65, 0, 0.35, 1)',
+        'spring': 'cubic-bezier(0.32, 0.72, 0, 1)',
       },
       transitionDuration: {
         '400': '400ms',
         '600': '600ms',
+        '700': '700ms',
         '900': '900ms',
         '1200': '1200ms',
       },
@@ -76,12 +100,17 @@ export default {
           '0%, 100%': { transform: 'translateY(0)', opacity: '0.35' },
           '50%': { transform: 'translateY(8px)', opacity: '1' },
         },
+        'orb-drift': {
+          '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)' },
+          '50%': { transform: 'translate3d(2%,-3%,0) scale(1.04)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.9s cubic-bezier(0.19, 1, 0.22, 1) both',
         'soft-zoom': 'soft-zoom 2.4s cubic-bezier(0.19, 1, 0.22, 1) both',
         'marquee': 'marquee 38s linear infinite',
         'scroll-cue': 'scroll-cue 2.2s ease-in-out infinite',
+        'orb-drift': 'orb-drift 16s ease-in-out infinite',
       },
     },
   },

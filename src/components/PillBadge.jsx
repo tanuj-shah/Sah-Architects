@@ -4,9 +4,7 @@
  * Tones:
  *  - light: cream-tinted on dark backgrounds (hero overlays)
  *  - dark : ink-tinted on light backgrounds (default editorial)
- *
- * Optional `dot` renders a tiny accent disc inside the pill — a quiet
- * pulse of life inside an otherwise mute tag.
+ *  - accent: champagne tobacco accent on cream
  */
 
 export default function PillBadge({
@@ -17,16 +15,17 @@ export default function PillBadge({
 }) {
   const toned =
     tone === 'light'
-      ? 'border-cream/30 bg-cream/5 text-cream/85'
-      : 'border-line/80 bg-bg-primary/70 text-ink-soft'
-  const dotColor = tone === 'light' ? 'bg-accent' : 'bg-accent'
+      ? 'border-cream/25 bg-cream/10 text-cream/90'
+      : tone === 'accent'
+        ? 'border-accent/35 bg-accent/10 text-accent-deep'
+        : 'border-line/80 bg-cream/70 text-ink-soft'
 
   return (
     <span
       className={[
         'inline-flex items-center gap-2 rounded-full border backdrop-blur-sm',
-        'px-3 py-1 text-[0.62rem] font-medium uppercase tracking-[0.28em]',
-        'transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+        'px-3 py-1 text-[0.6rem] font-medium uppercase tracking-[0.28em]',
+        'transition-colors duration-500 ease-spring',
         toned,
         className,
       ].join(' ')}
@@ -34,7 +33,7 @@ export default function PillBadge({
       {dot && (
         <span
           aria-hidden
-          className={`inline-block h-1.5 w-1.5 rounded-full ${dotColor}`}
+          className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
         />
       )}
       <span>{children}</span>

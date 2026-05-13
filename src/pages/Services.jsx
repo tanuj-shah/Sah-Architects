@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import { services, process } from '../data/studio'
 import { fadeUp, stagger, viewportOnce, easeCinema } from '../animations/variants'
 import SectionLabel from '../components/SectionLabel'
 import Picture from '../components/Picture'
-import FilmGrain from '../components/FilmGrain'
+import PillBadge from '../components/PillBadge'
+import NestedCTA from '../components/NestedCTA'
 
 const SERVICES_HERO = '/img/Buildings/juan-verdaguer-aguerrebehere-mcSZ1pNmUNU-unsplash.jpg'
 
@@ -36,148 +36,186 @@ export default function Services() {
   const [openIdx, setOpenIdx] = useState(0)
 
   return (
-    <div className="relative bg-[#FDFBF7]">
-      <FilmGrain />
-      {/* Hero */}
-      <section className="relative min-h-[70dvh] md:min-h-[78dvh] w-full overflow-hidden bg-[#FDFBF7]">
-        <motion.div
-          className="absolute inset-0 h-full w-full"
-          initial={{ scale: 1.08, opacity: 0.95 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2.2, ease: easeCinema }}
-        >
-          <Picture
-            src={SERVICES_HERO}
-            alt="A close detail of contemporary architectural facade in winter light"
-            sizes="100vw"
-            eager
-            className="h-full w-full object-cover"
-            pictureClassName="block h-full w-full"
-          />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FDFBF7]/55 via-[#FDFBF7]/80 to-[#FDFBF7]" />
+    <div className="relative bg-bg-primary">
+      {/* HERO */}
+      <section className="relative pt-28 sm:pt-32 md:pt-40 pb-20 md:pb-28 overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 -right-32 h-[560px] w-[560px] rounded-full blur-3xl opacity-50 animate-orb-drift"
+          style={{
+            background: 'radial-gradient(closest-side, rgba(194,162,124,0.30), transparent 70%)',
+          }}
+        />
 
-        <div className="relative z-10 flex min-h-[70dvh] md:min-h-[78dvh] flex-col justify-end px-6 pb-16 md:px-12 md:pb-28">
-          <div className="container-editorial">
-            <motion.span
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.8, ease: easeCinema }}
-              className="inline-flex items-center gap-3 rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-medium bg-white/70 text-[#6B5C3A] ring-1 ring-[#E6E1D6] mb-8"
-            >
-              004 · Practice
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: easeCinema, delay: 0.5 }}
-              className="font-serif text-[#2B2113] text-balance text-[clamp(2.7rem,7vw,6.2rem)] leading-[0.98] max-w-5xl"
-              style={{ fontFamily: 'Clash Display, Geist, serif' }}
-            >
-              A full architectural <span className="italic font-light">practice, held small.</span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.95, duration: 0.9, ease: easeCinema }}
-              className="mt-6 max-w-2xl text-[#6B5C3A] leading-relaxed text-lg md:text-xl"
-            >
-              Six disciplines, one continuous studio. From a single conversation to the final detail on site, our practice is held by a small team, deliberately.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
-      {/* Services accordion */}
-      <section className="py-24 md:py-36">
-        <div className="container-editorial grid grid-cols-12 gap-x-8 gap-y-12">
-          <div className="col-span-12 md:col-span-4">
-            <SectionLabel index="01" label="Disciplines" className="mb-7" />
-            <motion.h2
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-              className="font-serif text-display-md leading-[1.06] text-balance text-[#2B2113]"
-              style={{ fontFamily: 'Clash Display, Geist, serif' }}
-            >
-              Six disciplines, <span className="italic font-light">one method</span>.
-            </motion.h2>
-          </div>
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="col-span-12 md:col-span-7 md:col-start-6"
-          >
-            <div className="p-2 rounded-[2rem] bg-[#F6F3ED] ring-1 ring-[#E6E1D6] shadow-[0_10px_36px_-14px_rgba(120,100,70,0.14)]">
-              <div className="rounded-[calc(2rem-0.375rem)] bg-white divide-y divide-[#E6E1D6] border-y border-[#E6E1D6]">
-                {services.map((s, i) => {
-                  const open = openIdx === i
-                  return (
-                    <motion.div key={s.slug} variants={fadeUp}>
-                      <button
-                        type="button"
-                        onClick={() => setOpenIdx(open ? -1 : i)}
-                        className="w-full grid grid-cols-12 items-center py-6 text-left px-6 md:px-8"
-                        aria-expanded={open}
-                      >
-                        <span className="col-span-2 md:col-span-1 font-mono text-xs tracking-[0.28em] text-[#A89C87]">
-                          0{i + 1}
-                        </span>
-                        <span className={`col-span-9 md:col-span-10 font-serif text-2xl md:text-3xl transition-colors duration-400 ${open ? 'text-[#C2A27C]' : 'text-[#2B2113]'}`}>
-                          {s.title}
-                        </span>
-                        <span className={`col-span-1 justify-self-end transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? 'rotate-45 text-[#C2A27C]' : 'text-[#A89C87]'}`}>
-                          +
-                        </span>
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {open && (
-                          <motion.div
-                            key="panel"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.5, ease: easeCinema }}
-                            className="overflow-hidden"
-                          >
-                            <div className="grid grid-cols-12 gap-x-6 pb-7 md:pb-8 px-6 md:px-8">
-                              <div className="col-span-12 md:col-span-10 md:col-start-2">
-                                <p className="text-[#2B2113] text-lg leading-relaxed mb-3">
-                                  {s.summary}
-                                </p>
-                                <p className="text-[#7B6B53] leading-relaxed">{s.detail}</p>
-                              </div>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
-                  )
-                })}
-              </div>
+        <div className="container-editorial relative">
+          <div className="grid grid-cols-12 gap-x-6 gap-y-14 items-end">
+            <div className="col-span-12 lg:col-span-7">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.8, ease: easeCinema }}
+                className="mb-7 flex flex-wrap items-center gap-4"
+              >
+                <PillBadge tone="accent">004 · Practice</PillBadge>
+                <span className="hidden sm:inline-flex items-center gap-3 text-eyebrow-sm uppercase text-text-faint">
+                  <span className="h-px w-8 bg-line" />
+                  <span>Six disciplines</span>
+                </span>
+              </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 1.1, ease: easeCinema, delay: 0.5 }}
+                className="font-display fr-display text-ink text-[clamp(2.6rem,7.5vw,6.5rem)] leading-[0.94] tracking-[-0.022em] text-balance"
+              >
+                A full architectural <span className="italic font-light text-ink/70">practice, held small.</span>
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.85, duration: 0.9, ease: easeCinema }}
+                className="mt-7 max-w-2xl text-text-muted leading-relaxed text-base sm:text-lg"
+              >
+                Six disciplines, one continuous studio. From a single conversation to the final detail on site, our practice is held by a small team, deliberately.
+              </motion.p>
             </div>
-          </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.4, ease: easeCinema, delay: 0.7 }}
+              className="col-span-12 lg:col-span-5 lg:col-start-8"
+            >
+              <div className="bezel-shell rounded-bezel-lg lg:rotate-[2deg] mx-auto max-w-md lg:max-w-none">
+                <div
+                  className="bezel-core rounded-[calc(2.25rem-0.375rem)]"
+                  style={{ aspectRatio: '4 / 5' }}
+                >
+                  <motion.div
+                    className="absolute inset-0 h-full w-full"
+                    initial={{ scale: 1.08 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 2.2, ease: easeCinema }}
+                  >
+                    <Picture
+                      src={SERVICES_HERO}
+                      alt="A close detail of contemporary architectural facade in winter light"
+                      sizes="(min-width:1024px) 40vw, 90vw"
+                      eager
+                      className="h-full w-full object-cover"
+                      pictureClassName="block h-full w-full"
+                    />
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Process timeline */}
-      <section className="bg-[#F6F3ED] py-24 md:py-36">
+      {/* DISCIPLINES ACCORDION */}
+      <section className="py-section">
         <div className="container-editorial">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-14">
-            <div>
-              <SectionLabel index="02" label="Our Process" className="mb-6" />
+          <div className="grid grid-cols-12 gap-x-6 gap-y-14 items-start">
+            <div className="col-span-12 md:col-span-4">
+              <SectionLabel index="01" label="Disciplines" className="mb-8" />
               <motion.h2
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={viewportOnce}
-                className="font-serif text-display-md leading-[1.06] text-balance max-w-2xl text-[#2B2113]"
-                style={{ fontFamily: 'Clash Display, Geist, serif' }}
+                className="font-display fr-display text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.015em] text-balance text-ink"
               >
-                Six steps, drawn <span className="italic font-light">slowly</span>.
+                Six disciplines, <span className="italic font-light text-ink/70">one method</span>.
+              </motion.h2>
+              <motion.p
+                variants={fadeUp}
+                custom={1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="mt-6 text-text-muted leading-relaxed max-w-sm"
+              >
+                Every discipline works in lockstep with the others — drawn by the same hand, on the same drawing board.
+              </motion.p>
+            </div>
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="col-span-12 md:col-span-7 md:col-start-6"
+            >
+              <div className="bezel-shell rounded-bezel-lg">
+                <div
+                  className="rounded-[calc(2.25rem-0.375rem)] bg-cream divide-y divide-line"
+                  style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.55)' }}
+                >
+                  {services.map((s, i) => {
+                    const open = openIdx === i
+                    return (
+                      <motion.div key={s.slug} variants={fadeUp}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenIdx(open ? -1 : i)}
+                          className="w-full grid grid-cols-12 items-center gap-x-4 py-5 md:py-7 min-h-[64px] text-left px-5 md:px-8 group"
+                          aria-expanded={open}
+                        >
+                          <span className="col-span-2 md:col-span-1 font-mono text-[0.66rem] tracking-[0.28em] uppercase text-text-faint">
+                            0{i + 1}
+                          </span>
+                          <span className={`col-span-8 md:col-span-10 font-display fr-display text-xl sm:text-2xl md:text-3xl tracking-[-0.008em] leading-tight transition-colors duration-500 ${open ? 'text-accent-deep' : 'text-ink group-hover:text-accent-deep'}`}>
+                            {s.title}
+                          </span>
+                          <span className={`col-span-2 md:col-span-1 justify-self-end flex h-11 w-11 items-center justify-center rounded-full transition-all duration-700 ease-spring ${open ? 'rotate-45 bg-accent text-cream' : 'bg-ink/[0.05] text-ink/60 group-hover:bg-ink group-hover:text-cream'}`}>
+                            <span className="text-lg leading-none">+</span>
+                          </span>
+                        </button>
+                        <AnimatePresence initial={false}>
+                          {open && (
+                            <motion.div
+                              key="panel"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.5, ease: easeCinema }}
+                              className="overflow-hidden"
+                            >
+                              <div className="grid grid-cols-12 gap-x-6 pb-8 px-6 md:px-8">
+                                <div className="col-span-12 md:col-span-10 md:col-start-2">
+                                  <p className="text-ink text-lg leading-relaxed mb-3">
+                                    {s.summary}
+                                  </p>
+                                  <p className="text-text-muted leading-relaxed">{s.detail}</p>
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    )
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS — Z-axis cascade with rotational variance */}
+      <section className="bg-bg-secondary py-section relative overflow-hidden">
+        <div className="container-editorial">
+          <div className="grid grid-cols-12 gap-x-6 gap-y-10 mb-16 md:mb-20 items-end">
+            <div className="col-span-12 md:col-span-7">
+              <SectionLabel index="02" label="Our Process" className="mb-7" />
+              <motion.h2
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="font-display fr-display text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.018em] text-balance text-ink"
+              >
+                Six steps, drawn <span className="italic font-light text-ink/70">slowly</span>.
               </motion.h2>
             </div>
             <motion.p
@@ -185,7 +223,7 @@ export default function Services() {
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              className="text-[#7B6B53] max-w-sm"
+              className="col-span-12 md:col-span-4 md:col-start-9 text-text-muted leading-relaxed max-w-sm md:text-right"
             >
               From the first conversation to a year after handover. Every project follows the same patient rhythm.
             </motion.p>
@@ -196,54 +234,55 @@ export default function Services() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-10"
+            className="grid grid-cols-12 gap-x-6 gap-y-10 md:gap-y-12"
           >
-            {process.map((p) => (
-              <motion.li
-                key={p.step}
-                variants={fadeUp}
-                className="p-2 rounded-[2rem] bg-[#FDFBF7] ring-1 ring-[#E6E1D6] shadow-[0_10px_30px_-14px_rgba(120,100,70,0.14)]"
-              >
-                <div className="rounded-[calc(2rem-0.375rem)] bg-white px-6 py-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)]">
-                  <div className="flex items-baseline gap-4 mb-5">
-                    <span className="font-serif text-5xl md:text-6xl text-[#C2A27C] leading-none">
-                      {p.step}
-                    </span>
-                    <span className="font-mono text-[0.62rem] tracking-[0.32em] uppercase text-[#A89C87]">
-                      Step
-                    </span>
+            {process.map((p, i) => {
+              const layout = processLayout(i)
+              return (
+                <motion.li
+                  key={p.step}
+                  variants={fadeUp}
+                  className={`${layout.col} ${layout.start} ${layout.offset}`}
+                >
+                  <div className={`bezel-shell rounded-bezel-md ${layout.rotate}`}>
+                    <div
+                      className="rounded-[calc(1.75rem-0.375rem)] bg-cream px-6 py-7 md:px-7 md:py-9"
+                      style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.55)' }}
+                    >
+                      <div className="flex items-baseline gap-4 mb-5">
+                        <span className="font-display fr-display text-4xl md:text-6xl text-accent leading-none tracking-[-0.012em]">
+                          {p.step}
+                        </span>
+                        <span className="font-mono text-[0.62rem] tracking-[0.32em] uppercase text-text-faint">
+                          Step
+                        </span>
+                      </div>
+                      <h3 className="font-display fr-display text-xl md:text-2xl text-ink mb-3 leading-tight tracking-[-0.005em]">
+                        {p.title}
+                      </h3>
+                      <p className="text-text-muted leading-relaxed text-sm md:text-base">{p.body}</p>
+                    </div>
                   </div>
-                  <h3 className="font-serif text-2xl text-[#2B2113] mb-3" style={{ fontFamily: 'Clash Display, Geist, serif' }}>
-                    {p.title}
-                  </h3>
-                  <p className="text-[#7B6B53] leading-relaxed">{p.body}</p>
-                </div>
-              </motion.li>
-            ))}
+                </motion.li>
+              )
+            })}
           </motion.ol>
         </div>
       </section>
 
-      {/* Why us — vertical editorial stack. Each reason is a row with a
-          colossal numeral, a serif title and body text indented to the right.
-          Replaces the 2x2 identical panel grid. */}
-      <section className="py-24 md:py-36">
+      {/* WHY US — vertical editorial stack with massive numerals */}
+      <section className="py-section">
         <div className="container-editorial">
-          <div className="grid grid-cols-12 gap-x-8 gap-y-10 mb-16 md:mb-20">
-            <SectionLabel
-              index="03"
-              label="Why SAH"
-              className="col-span-12 md:col-span-3"
-            />
+          <div className="grid grid-cols-12 gap-x-6 gap-y-10 mb-16 md:mb-20 items-end">
+            <SectionLabel index="03" label="Why SAH" className="col-span-12 md:col-span-3" />
             <motion.h2
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              className="col-span-12 md:col-span-8 md:col-start-5 font-serif text-display-md leading-[1.06] text-balance text-[#2B2113]"
-              style={{ fontFamily: 'Clash Display, Geist, serif' }}
+              className="col-span-12 md:col-span-8 md:col-start-5 font-display fr-display text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.018em] text-balance text-ink"
             >
-              The way we work, <span className="italic font-light">not just what we build</span>.
+              The way we work, <span className="italic font-light text-ink/70">not just what we build</span>.
             </motion.h2>
           </div>
 
@@ -252,64 +291,71 @@ export default function Services() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="flex flex-col"
+            className="border-t border-line"
           >
-            {reasons.map((r, i) => (
+            {reasons.map((r) => (
               <motion.li
                 key={r.num}
                 variants={fadeUp}
-                className="mb-8 last:mb-0"
+                className="grid grid-cols-12 items-baseline gap-x-6 gap-y-4 py-10 md:py-14 border-b border-line group"
               >
-                <div className="p-2 rounded-[2rem] bg-[#F6F3ED] ring-1 ring-[#E6E1D6] shadow-[0_10px_36px_-14px_rgba(120,100,70,0.14)]">
-                  <div className="rounded-[calc(2rem-0.375rem)] bg-white px-6 py-8 grid grid-cols-12 gap-x-6 gap-y-5">
-                    <span className="col-span-3 md:col-span-2 font-serif text-[clamp(3rem,7vw,6rem)] leading-[0.85] text-[#C2A27C]">
-                      {r.num}
-                    </span>
-                    <h3 className="col-span-9 md:col-span-5 self-end font-serif text-2xl md:text-4xl text-[#2B2113] leading-tight" style={{ fontFamily: 'Clash Display, Geist, serif' }}>
-                      {r.title}
-                    </h3>
-                    <p className="col-span-12 md:col-span-4 md:col-start-9 self-end text-[#7B6B53] leading-relaxed max-w-md">
-                      {r.body}
-                    </p>
-                  </div>
-                </div>
+                <span className="col-span-3 md:col-span-2 font-display fr-display text-[clamp(3.5rem,8vw,7rem)] leading-[0.85] tracking-[-0.025em] text-accent group-hover:text-ink transition-colors duration-700">
+                  {r.num}
+                </span>
+                <h3 className="col-span-9 md:col-span-5 self-end font-display fr-display text-2xl md:text-4xl text-ink leading-[1.04] tracking-[-0.012em]">
+                  {r.title}
+                </h3>
+                <p className="col-span-12 md:col-span-4 md:col-start-9 self-end text-text-muted leading-relaxed max-w-md">
+                  {r.body}
+                </p>
               </motion.li>
             ))}
           </motion.ol>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#2B2113] text-[#FDFBF7] py-24 md:py-36">
-        <div className="container-editorial flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <motion.h2
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="font-serif text-display-lg leading-[1.02] text-balance max-w-3xl"
-            style={{ fontFamily: 'Clash Display, Geist, serif' }}
-          >
-            Have a project in <span className="italic font-light">mind</span>?
-          </motion.h2>
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            <Link
-              to="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#FDFBF7] text-[#2B2113] px-6 py-3 text-sm uppercase tracking-[0.2em] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#C2A27C] hover:text-[#FDFBF7] active:scale-[0.98]"
+      {/* CTA — dark sculptural block */}
+      <section className="bg-ink-deep text-cream py-section">
+        <div className="container-editorial">
+          <div className="grid grid-cols-12 gap-x-6 gap-y-10 items-end">
+            <motion.h2
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="col-span-12 md:col-span-8 font-display fr-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] tracking-[-0.02em] text-balance"
             >
-              Tell us about it
-              <span className="grid place-items-center w-8 h-8 rounded-full bg-black/5 text-[#2B2113] group-hover:bg-white/15 group-hover:text-[#FDFBF7] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
-                &#8594;
-              </span>
-            </Link>
-          </motion.div>
+              Have a project in <span className="italic font-light text-cream/85">mind</span>?
+            </motion.h2>
+            <motion.div
+              variants={fadeUp}
+              custom={1}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="col-span-12 md:col-span-4 md:flex md:justify-end"
+            >
+              <NestedCTA to="/contact" tone="light" size="lg">
+                Tell us about it
+              </NestedCTA>
+            </motion.div>
+          </div>
         </div>
       </section>
     </div>
   )
+}
+
+function processLayout(i) {
+  // 6-step cascade: alternating spans/offsets so the timeline reads as a
+  // sculptural sequence rather than a 2x3 spec grid.
+  const layouts = [
+    { col: 'col-span-12 md:col-span-7', start: '', offset: '', rotate: '' },
+    { col: 'col-span-12 md:col-span-5', start: 'md:col-start-8', offset: 'md:mt-12', rotate: 'md:rotate-[1deg]' },
+    { col: 'col-span-12 md:col-span-5', start: 'md:col-start-2', offset: '', rotate: 'md:-rotate-[1deg]' },
+    { col: 'col-span-12 md:col-span-6', start: 'md:col-start-7', offset: 'md:-mt-8', rotate: '' },
+    { col: 'col-span-12 md:col-span-6', start: '', offset: 'md:mt-4', rotate: 'md:rotate-[0.5deg]' },
+    { col: 'col-span-12 md:col-span-5', start: 'md:col-start-8', offset: 'md:-mt-4', rotate: 'md:-rotate-[0.5deg]' },
+  ]
+  return layouts[i] || layouts[0]
 }

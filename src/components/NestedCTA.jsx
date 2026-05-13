@@ -4,25 +4,15 @@ import { Link } from 'react-router-dom'
 /**
  * Nested CTA with the "Button-in-Button" trailing icon pattern.
  *
- * Architecture:
- *  - Rounded pill button with generous padding.
- *  - Trailing icon (default: arrow) is nested inside its own circular
- *    wrapper, flush with the right inner padding.
- *  - Magnetic hover physics: button presses on :active, inner icon shifts
- *    diagonally and scales up on :hover, with a cinematic cubic-bezier.
- *  - Uses transform/opacity only (GPU-safe).
- *
- * Variants:
- *  - tone="dark"  → ink button on light surface (default)
- *  - tone="light" → cream button on dark surface
- *  - tone="ghost-light" → outlined on dark surface
- *  - tone="ghost-dark"  → outlined on light surface
+ * The trailing icon lives inside its own circular wrapper, flush with the
+ * right inner padding. Magnetic hover: shell scales down on :active, inner
+ * disc shifts diagonally and grows on :hover. GPU-safe (transform + opacity).
  */
 
 const toneStyles = {
   dark: {
-    shell: 'bg-ink text-bg-primary hover:bg-accent',
-    icon: 'bg-bg-primary/15 text-bg-primary group-hover:bg-bg-primary group-hover:text-ink',
+    shell: 'bg-ink text-cream hover:bg-accent',
+    icon: 'bg-cream/15 text-cream group-hover:bg-cream group-hover:text-ink',
   },
   light: {
     shell: 'bg-cream text-ink hover:bg-accent hover:text-cream',
@@ -33,8 +23,12 @@ const toneStyles = {
     icon: 'bg-cream/15 text-cream group-hover:bg-ink group-hover:text-cream',
   },
   'ghost-dark': {
-    shell: 'border border-ink text-ink hover:bg-ink hover:text-bg-primary',
-    icon: 'bg-ink/10 text-ink group-hover:bg-bg-primary group-hover:text-ink',
+    shell: 'border border-ink/30 text-ink hover:bg-ink hover:text-cream',
+    icon: 'bg-ink/10 text-ink group-hover:bg-cream group-hover:text-ink',
+  },
+  accent: {
+    shell: 'bg-accent text-cream hover:bg-ink',
+    icon: 'bg-cream/20 text-cream group-hover:bg-cream group-hover:text-ink',
   },
 }
 
@@ -52,11 +46,13 @@ const NestedCTA = forwardRef(function NestedCTA(
   ref
 ) {
   const styles = toneStyles[tone] ?? toneStyles.dark
+  // Both sizes meet the 44–48px mobile tap minimum (DESIGN.md).
+  // Large = 52px, medium = 48px.
   const sizing =
     size === 'lg'
-      ? 'pl-7 pr-2 py-2 text-[0.74rem]'
-      : 'pl-6 pr-1.5 py-1.5 text-[0.7rem]'
-  const iconSize = size === 'lg' ? 'h-11 w-11' : 'h-9 w-9'
+      ? 'pl-7 pr-2 py-2 text-[0.74rem] min-h-[52px]'
+      : 'pl-6 pr-2 py-1.5 text-[0.7rem] min-h-[48px]'
+  const iconSize = size === 'lg' ? 'h-11 w-11' : 'h-10 w-10'
 
   const body = (
     <span
@@ -64,7 +60,7 @@ const NestedCTA = forwardRef(function NestedCTA(
         'group relative inline-flex items-center gap-3 sm:gap-4',
         'rounded-full',
         'tracking-[0.28em] uppercase font-medium',
-        'transition-all duration-[700ms] ease-[cubic-bezier(0.32,0.72,0,1)]',
+        'transition-all duration-700 ease-spring',
         'active:scale-[0.98]',
         'will-change-transform',
         sizing,
@@ -77,7 +73,7 @@ const NestedCTA = forwardRef(function NestedCTA(
         aria-hidden
         className={[
           'flex items-center justify-center rounded-full',
-          'transition-all duration-[700ms] ease-[cubic-bezier(0.32,0.72,0,1)]',
+          'transition-all duration-700 ease-spring',
           'group-hover:translate-x-1 group-hover:-translate-y-px group-hover:scale-105',
           iconSize,
           styles.icon,
